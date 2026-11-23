@@ -6,8 +6,8 @@ A 1-ha permanent plot (100 subplots of 10 x 10 m) read from a ForestPlots.net st
 
 ## Files
 
-- `index.html`: interactive plot map written by `forplot_map()` (Leaflet).
-- `report.html`: field report written by `forplot_balance()` (collection balance, subplot pages, floristics and phytosociology, checklist; it can be printed to PDF from the browser).
+- `index.html`: field report written by `forplot_balance()` (collection balance, subplot pages, floristics and phytosociology, checklist; it can be printed to PDF from the browser). The button at the top opens the map.
+- `map.html`: interactive plot map written by `forplot_map()` (Leaflet), with a button back to the report.
 
 ## Data
 
@@ -18,8 +18,9 @@ Real census data of plot RUS01 (Atlantic Forest, Brazil), distributed with the p
 ```r
 fp <- file.path(tempdir(), "RUS01.xlsx")
 openxlsx::write.xlsx(forplotR::RUS01, fp)
-forplot_map(fp, input_type = "field_sheet", vertex_coords = corners, language = "en")
-forplot_balance(fp, input_type = "field_sheet", language = "en")
+forplot_map(fp, input_type = "field_sheet", vertex_coords = corners, language = "en",
+            report_url = "index.html")
+forplot_balance(fp, input_type = "field_sheet", language = "en", map_url = "map.html")
 ```
 
 Team names were replaced by a generic label for double-anonymous review.
